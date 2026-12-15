@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Поддержка — онлайн-чат</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="side-panel">
+      <div class="brand">
+        <div class="brand-mark">s</div>
+        <div>
+          <strong>support<span>desk</span></strong>
+          <small>Центр помощи</small>
+        </div>
+      </div>
+
+      <div class="side-caption">ОБЩЕНИЕ</div>
+      <button class="new-chat" id="new-chat" type="button">
+        <span class="plus">＋</span> Новый диалог
+      </button>
+
+      <div class="side-note">
+        <div class="note-icon">i</div>
+        <div>
+          <strong>Нужна помощь?</strong>
+          <p>Напишите свой вопрос в чат. Помощник подскажет, с чего начать.</p>
+        </div>
+      </div>
+
+      <div class="side-footer">
+        <span class="online-dot"></span>
+        Учебный демонстрационный проект
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="topbar">
+        <div class="operator">
+          <div class="bot-avatar">✦</div>
+          <div>
+            <h1>Виртуальный помощник</h1>
+            <p><span class="online-dot"></span> Сейчас онлайн</p>
+          </div>
+        </div>
+        <button class="clear-button" id="clear-chat" type="button" title="Очистить историю">
+          <span>⌫</span> Очистить
+        </button>
+      </header>
+
+      <div class="chat-content" id="chat-messages" aria-live="polite">
+        <div class="date-divider"><span>НАЧАЛО ДИАЛОГА</span></div>
+        <div class="welcome-card" id="welcome-card">
+          <div class="welcome-icon">✦</div>
+          <h2>Здравствуйте!</h2>
+          <p>Я виртуальный помощник службы поддержки. Расскажите, что произошло, и я постараюсь помочь.</p>
+          <div class="suggestions">
+            <button type="button" class="suggestion" data-message="Не могу оплатить заказ">Проблема с оплатой <span>↗</span></button>
+            <button type="button" class="suggestion" data-message="Как узнать статус доставки?">Статус доставки <span>↗</span></button>
+            <button type="button" class="suggestion" data-message="Хочу оформить возврат">Оформить возврат <span>↗</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="typing-wrap" id="typing-indicator" aria-live="polite">
+        <span class="typing-dots"><i></i><i></i><i></i></span>
+        Помощник печатает
+      </div>
+
+      <div class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <input id="user-input" type="text" maxlength="2000"
+                 placeholder="Напишите сообщение..." autocomplete="off"
+                 aria-label="Текст сообщения">
+          <button id="send-button" type="submit" aria-label="Отправить сообщение">
+            <span>Отправить</span><b>↑</b>
+          </button>
+        </form>
+        <p class="disclaimer">Виртуальный помощник может ошибаться. Не отправляйте конфиденциальные данные.</p>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
